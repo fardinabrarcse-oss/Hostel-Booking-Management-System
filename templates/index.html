@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Setup is working</h2>
+  <p>The database is connected. Sample rooms from the database:</p>
+  <table>
+    <tr><th>Room</th><th>Type</th><th>Capacity</th><th>Fare</th></tr>
+    {% for r in rooms %}
+    <tr><td>{{ r.room_number }}</td><td>{{ r.room_type }}</td><td>{{ r.capacity }}</td><td>{{ r.fare }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

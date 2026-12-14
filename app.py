@@ -1,0 +1,28 @@
+# app.py
+# কাজ: Flask app চালু করা এবং সব module (blueprint) জোড়া লাগানো।
+# চালানোর নিয়ম:  python app.py   (তারপর browser-এ http://127.0.0.1:5000)
+
+from flask import Flask, render_template
+
+from database import init_db, query_db
+import auth, rooms, bookings, payments, complaints, notices, dashboard
+
+app = Flask(__name__)
+app.secret_key = "change-this-secret-key"   # session ঠিক রাখতে লাগে
+
+# প্রতিটা module-এর নিজের blueprint আছে
+for module in (auth, rooms, bookings, payments, complaints, notices, dashboard):
+    app.register_blueprint(module.bp)
+
+init_db()   # table, admin account ও sample room তৈরি (না থাকলে)
+
+
+@app.route("/")
+def home():
+    # সাময়িক পেজ: database ঠিকমতো কাজ করছে কিনা দেখানোর জন্য (Part ৩-এ বদলাবে)
+    rooms_list = query_db("SELECT * FROM rooms ORDER BY room_number")
+    return render_template("index.html", rooms=rooms_list)
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
