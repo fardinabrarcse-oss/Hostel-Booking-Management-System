@@ -1,0 +1,53 @@
+/* style.css : পুরো সাইটের ডিজাইন (সব পেজে base.html থেকে আসে) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f3f5f9; color: #222; }
+
+.navbar { background: #1f3a5f; color: #fff; display: flex; align-items: center;
+          justify-content: space-between; padding: 12px 24px; flex-wrap: wrap; gap: 8px; }
+.navbar a { color: #fff; text-decoration: none; margin-left: 14px; }
+.navbar a:hover { text-decoration: underline; }
+.navbar .brand { font-weight: bold; font-size: 20px; margin-left: 0; }
+.navbar .user { margin-left: 14px; opacity: .8; font-size: 14px; }
+
+.container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.card { background: #fff; border-radius: 8px; padding: 18px; margin: 14px 0;
+        box-shadow: 0 1px 4px rgba(0,0,0,.1); overflow-x: auto; }
+.card.narrow { max-width: 440px; margin-left: auto; margin-right: auto; }
+
+label { display: block; margin: 12px 0 4px; font-weight: bold; font-size: 14px; }
+input, select, textarea { width: 100%; padding: 9px; border: 1px solid #c5cbd6; border-radius: 5px; font-size: 14px; }
+form.inline { display: flex; gap: 6px; align-items: center; }
+form.inline select { width: auto; }
+
+.btn { display: inline-block; background: #2f6fed; color: #fff; border: 0; padding: 9px 16px;
+       border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 14px; margin-top: 14px; }
+.btn:hover { background: #2358c4; }
+.btn.small { padding: 5px 10px; margin-top: 0; font-size: 13px; }
+.btn.danger { background: #d64545; }
+.btn.secondary { background: #6c7a89; }
+.btn:disabled { background: #aab; cursor: not-allowed; }
+.head .btn { margin-top: 0; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e6e9ef; font-size: 14px; vertical-align: top; }
+th { background: #f0f3f8; }
+td.actions { display: flex; gap: 6px; }
+td form { margin: 0; }
+
+.alert { padding: 10px 14px; border-radius: 5px; margin-bottom: 12px; }
+.alert.success { background: #dff5e1; color: #1d6b2c; }
+.alert.danger  { background: #fde1e1; color: #a12626; }
+.alert.warning { background: #fff3d6; color: #8a6100; }
+
+.badge { padding: 3px 9px; border-radius: 12px; font-size: 12px; background: #e3e7ee; }
+.badge.available, .badge.approved, .badge.paid, .badge.solved { background: #cdeed3; color: #1d6b2c; }
+.badge.pending, .badge.partial, .badge.in-progress { background: #ffe9b8; color: #8a6100; }
+.badge.full, .badge.rejected, .badge.due { background: #f8d0d0; color: #a12626; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 14px 0; }
+.stat { background: #fff; border-radius: 8px; padding: 18px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.stat .num { font-size: 30px; font-weight: bold; color: #1f3a5f; }
+.stat .num.small { font-size: 20px; }
+.stat .label { color: #666; margin-top: 6px; font-size: 14px; }
+.muted { color: #777; font-size: 14px; }
