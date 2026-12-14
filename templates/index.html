@@ -1,8 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="card">
-  <h2>Setup is working</h2>
-  <p>The database is connected. Sample rooms from the database:</p>
+  <h2>Welcome, {{ session['name'] }}</h2>
+  <p>You are logged in as <strong>{{ session['role'] }}</strong>. The dashboard will be added soon.</p>
+</div>
+<div class="card">
+  <h3>Rooms in the database</h3>
   <table>
     <tr><th>Room</th><th>Type</th><th>Capacity</th><th>Fare</th></tr>
     {% for r in rooms %}
