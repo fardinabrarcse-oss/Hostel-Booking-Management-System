@@ -2,7 +2,7 @@
 # কাজ: Flask app চালু করা এবং সব module (blueprint) জোড়া লাগানো।
 # চালানোর নিয়ম:  python app.py   (তারপর browser-এ http://127.0.0.1:5000)
 
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for, session
 
 from database import init_db, query_db
 import auth, rooms, bookings, payments, complaints, notices, dashboard
@@ -19,7 +19,13 @@ init_db()   # table, admin account ও sample room তৈরি (না থা�
 
 @app.route("/")
 def home():
-    # সাময়িক পেজ: database ঠিকমতো কাজ করছে কিনা দেখানোর জন্য (Part ৩-এ বদলাবে)
+    # login না থাকলে login পেজে পাঠাও
+    if "user_id" not in session:
+        return redirect(url_for("auth.login"))
+    # dashboard পেজ তৈরি হয়ে গেলে (Afroza-র কাজ) সেখানে পাঠাবে
+    if "dashboard.index" in app.view_functions:
+        return redirect(url_for("dashboard.index"))
+    # এখনো dashboard নেই, তাই সাময়িক welcome পেজ
     rooms_list = query_db("SELECT * FROM rooms ORDER BY room_number")
     return render_template("index.html", rooms=rooms_list)
 
