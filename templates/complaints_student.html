@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My Complaints{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>My Complaints</h2>
+  <a class="btn" href="{{ url_for('complaints.new_complaint') }}">Submit New Complaint</a>
+</div>
+
+<div class="card">
+  {% if complaints %}
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Submitted</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for complaint in complaints %}
+      <tr>
+        <td>{{ complaint.title }}</td>
+        <td>{{ complaint.description }}</td>
+        <td>{{ complaint.created_at }}</td>
+        <td>
+          <span class="badge {{ complaint.status|lower|replace(' ', '-') }}">
+            {{ complaint.status }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">You have not submitted any complaints yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

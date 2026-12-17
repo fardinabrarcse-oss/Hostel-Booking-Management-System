@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Manage Complaints{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>Manage Complaints</h2>
+  <span class="muted">Total: {{ complaints|length }}</span>
+</div>
+
+<div class="card">
+  {% if complaints %}
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Submitted</th>
+        <th>Status</th>
+        <th>Update Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for complaint in complaints %}
+      <tr>
+        <td>
+          {% if complaint.student_name %}
+            {{ complaint.student_name }}<br>
+            <span class="muted">{{ complaint.student_email }}</span>
+          {% else %}
+            Student #{{ complaint.user_id }}<br>
+            <span class="muted">Student information not available</span>
+          {% endif %}
+        </td>
+        <td>{{ complaint.title }}</td>
+        <td>{{ complaint.description }}</td>
+        <td>{{ complaint.created_at }}</td>
+        <td>
+          <span class="badge {{ complaint.status|lower|replace(' ', '-') }}">
+            {{ complaint.status }}
+          </span>
+        </td>
+        <td class="actions">
+          <form class="inline" method="POST"
+                action="{{ url_for('complaints.update_complaint_status', complaint_id=complaint.id) }}">
+            <select name="status" aria-label="Status for complaint {{ complaint.id }}">
+              {% for status in allowed_statuses %}
+              <option value="{{ status }}" {% if complaint.status == status %}selected{% endif %}>
+                {{ status }}
+              </option>
+              {% endfor %}
+            </select>
+            <button class="btn small" type="submit">Update</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No complaints have been submitted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
