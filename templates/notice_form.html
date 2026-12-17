@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Publish Notice{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>Publish a Notice</h2>
+  <form method="POST" action="{{ url_for('notices.new_notice') }}">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ title or '' }}">
+
+    <label for="content">Content</label>
+    <textarea id="content" name="content" rows="6">{{ content or '' }}</textarea>
+
+    <button class="btn" type="submit">Publish Notice</button>
+    <a class="btn secondary" href="{{ url_for('notices.notices_list') }}">Back</a>
+  </form>
+</div>
+{% endblock %}
