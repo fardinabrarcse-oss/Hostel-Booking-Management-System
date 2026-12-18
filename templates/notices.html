@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Notice Board{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>Notice Board</h2>
+  {% if session.get('role') == 'admin' %}
+  <a class="btn" href="{{ url_for('notices.new_notice') }}">Publish New Notice</a>
+  {% endif %}
+</div>
+
+{% if notices %}
+  {% for notice in notices %}
+  <div class="card">
+    <div class="head">
+      <h3>{{ notice.title }}</h3>
+      {% if session.get('role') == 'admin' %}
+      <form method="POST" action="{{ url_for('notices.delete_notice', notice_id=notice.id) }}">
+        <button class="btn small danger" type="submit">Delete</button>
+      </form>
+      {% endif %}
+    </div>
+    <p class="muted">Published: {{ notice.posted_date }}</p>
+    <p style="white-space: pre-line;">{{ notice.content }}</p>
+  </div>
+  {% endfor %}
+{% else %}
+<div class="card">
+  <p class="muted">No notices have been published yet.</p>
+</div>
+{% endif %}
+{% endblock %}
