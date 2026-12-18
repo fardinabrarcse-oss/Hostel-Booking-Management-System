@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Submit Complaint{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>Submit a Complaint</h2>
+  <form method="POST" action="{{ url_for('complaints.new_complaint') }}">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ title or '' }}">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="5">{{ description or '' }}</textarea>
+
+    <button class="btn" type="submit">Submit Complaint</button>
+    <a class="btn secondary" href="{{ url_for('complaints.complaints_list') }}">Back</a>
+  </form>
+</div>
+{% endblock %}
