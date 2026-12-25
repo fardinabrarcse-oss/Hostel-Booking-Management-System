@@ -2,9 +2,9 @@
 # কাজ: Room Management: admin রুম যোগ, দেখা, edit ও delete করে।
 # মূল সূত্র: খালি bed = capacity - occupied
 
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 
-from auth import admin_required
+from auth import admin_required, student_required
 from database import get_db, query_db, execute_db
 
 bp = Blueprint("rooms", __name__)
@@ -114,3 +114,24 @@ def delete_room(room_id):
         execute_db("DELETE FROM rooms WHERE id = ?", (room_id,))
         flash("Room deleted.", "success")
     return redirect(url_for("rooms.list_rooms"))
+
+
+# ---------- Student: খালি bed আছে এমন রুম ----------
+@bp.route("/rooms/available")
+@student_required
+def available_rooms():
+    room_type = request.args.get("type", "").strip()
+    sql = "SELECT * FROM rooms WHERE capacity - occupied > 0"   # খালি bed > 0
+    args = ()
+    if room_type:                       # ঐচ্ছিক filter: type অনুযায়ী
+        sql += " AND room_type = ?"
+        args = (room_type,)
+    rooms = query_db(sql + " ORDER BY room_number", args)
+    types = query_db("SELECT DISTINCT room_type FROM rooms ORDER BY room_type")
+    # student-এর আগে থেকে Pending/Approved booking আছে কিনা (থাকলে Book বাটন বন্ধ)
+    active = query_db(
+        "SELECT id FROM bookings WHERE user_id = ? AND status IN ('Pending', 'Approved')",
+        (session["user_id"],), one=True,
+    )
+    return render_template("rooms_available.html", rooms=rooms, types=types,
+                           selected=room_type, has_active=active is not None)
