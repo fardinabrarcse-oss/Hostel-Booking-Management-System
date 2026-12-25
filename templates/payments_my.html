@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My Payments{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>My Payments</h2>
+</div>
+
+<div class="card">
+  {% if read_error %}
+  <p class="alert danger">Your payment records could not be loaded. Please try again later.</p>
+  {% elif payments %}
+  <table>
+    <thead>
+      <tr>
+        <th>Room</th>
+        <th>Month</th>
+        <th>Total Paid</th>
+        <th>Due</th>
+        <th>Payment Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for payment in payments %}
+      <tr>
+        <td>{{ payment.room_number or 'Room information unavailable' }}</td>
+        <td>{{ payment.month }}</td>
+        <td>{{ '%.2f'|format(payment.paid_amount) }}</td>
+        <td>{{ '%.2f'|format(payment.due_amount) }}</td>
+        <td>{{ payment.payment_date }}</td>
+        <td>
+          <span class="badge {{ payment.status|lower|replace(' ', '-') }}">
+            {{ payment.status }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">You do not have any payment records yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

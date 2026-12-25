@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>Payments</h2>
+  <a class="btn" href="{{ url_for('payments.add_payment') }}">+ Add Payment</a>
+</div>
+
+<div class="card">
+  {% if read_error %}
+  <p class="alert danger">Payment records could not be loaded. Please try again later.</p>
+  {% elif payments %}
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Room</th>
+        <th>Month</th>
+        <th>Monthly Fare</th>
+        <th>Total Paid</th>
+        <th>Due</th>
+        <th>Payment Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for payment in payments %}
+      <tr>
+        <td>
+          {% if payment.student_name %}
+            {{ payment.student_name }}<br><span class="muted">{{ payment.student_email }}</span>
+          {% else %}
+            Student #{{ payment.user_id }}<br><span class="muted">Student information unavailable</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if payment.room_number %}
+            {{ payment.room_number }} ({{ payment.room_type }})
+          {% else %}
+            Room #{{ payment.room_id }}
+          {% endif %}
+        </td>
+        <td>{{ payment.month }}</td>
+        <td>{{ '%.2f'|format(payment.fare) }}</td>
+        <td>{{ '%.2f'|format(payment.paid_amount) }}</td>
+        <td>{{ '%.2f'|format(payment.due_amount) }}</td>
+        <td>{{ payment.payment_date }}</td>
+        <td>
+          <span class="badge {{ payment.status|lower|replace(' ', '-') }}">
+            {{ payment.status }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No payment records have been added yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
