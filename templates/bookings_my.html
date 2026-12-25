@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>My Bookings</h2>
+</div>
+
+<div class="card">
+  {% if bookings %}
+  <table>
+    <thead>
+      <tr>
+        <th>Room</th>
+        <th>Type</th>
+        <th>Monthly Fare</th>
+        <th>Booking Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.room_number }}</td>
+        <td>{{ booking.room_type }}</td>
+        <td>{{ booking.fare }}</td>
+        <td>{{ booking.booking_date }}</td>
+        <td>
+          <span class="badge {{ booking.status|lower|replace(' ', '-') }}">
+            {{ booking.status }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">You have not submitted any booking requests yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
