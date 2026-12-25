@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ session['name'] }}</h2>
+<div class="grid">
+  <div class="stat">
+    <div class="num small">{% if my_room %}Room {{ my_room.room_number }}{% else %}Not assigned{% endif %}</div>
+    <div class="label">My room</div>
+  </div>
+  <div class="stat">
+    <div class="num small">{{ booking_status }}</div>
+    <div class="label">My booking status</div>
+  </div>
+  <div class="stat">
+    <div class="num small">{{ payment_status }}</div>
+    <div class="label">My payment status</div>
+  </div>
+  <div class="stat">
+    <div class="num small">{% if has_payments %}{{ '%.2f'|format(total_due) }}{% else %}-{% endif %}</div>
+    <div class="label">My due amount</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>My complaints</h3>
+  {% for c in complaints %}
+    <p>{{ c.title }} <span class="badge {{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span></p>
+  {% else %}
+    <p class="muted">No complaints.</p>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Latest notices</h3>
+  {% for n in notices %}
+    <p><strong>{{ n.title }}</strong> <span class="muted">({{ n.posted_date }})</span><br>{{ n.content }}</p>
+  {% else %}
+    <p class="muted">No notices yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
