@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if room else 'Add' }} Room{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>{{ 'Edit' if room else 'Add' }} Room</h2>
+  <form method="POST">
+    <label>Room number</label>
+    <input type="text" name="room_number" value="{{ request.form.get('room_number', room.room_number if room else '') }}" required>
+    <label>Room type</label>
+    {% set current = request.form.get('room_type', room.room_type if room else 'Single') %}
+    <select name="room_type">
+      {% for t in ['Single', 'Double', 'Triple'] %}
+        <option value="{{ t }}" {{ 'selected' if current == t }}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <label>Capacity (number of beds)</label>
+    <input type="number" name="capacity" min="1" value="{{ request.form.get('capacity', room.capacity if room else '') }}" required>
+    <label>Monthly fare per student</label>
+    <input type="number" name="fare" min="0" step="0.01" value="{{ request.form.get('fare', room.fare if room else '') }}" required>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn secondary" href="{{ url_for('rooms.list_rooms') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Rooms{% endblock %}
+{% block content %}
+<div class="head"><h2>Rooms</h2><a class="btn" href="{{ url_for('rooms.add_room') }}">+ Add room</a></div>
+<div class="card">
+<table>
+  <tr><th>Room</th><th>Type</th><th>Capacity</th><th>Occupied</th><th>Available beds</th><th>Fare</th><th>Status</th><th>Action</th></tr>
+  {% for r in rooms %}
+  <tr>
+    <td>{{ r.room_number }}</td>
+    <td>{{ r.room_type }}</td>
+    <td>{{ r.capacity }}</td>
+    <td>{{ r.occupied }}</td>
+    <td>{{ r.capacity - r.occupied }}</td>   <!-- খালি bed = capacity - occupied -->
+    <td>{{ '%.2f'|format(r.fare) }}</td>
+    <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td>
+    <td class="actions">
+      <a class="btn small" href="{{ url_for('rooms.edit_room', room_id=r.id) }}">Edit</a>
+      <form method="POST" action="{{ url_for('rooms.delete_room', room_id=r.id) }}"
+            onsubmit="return confirm('Delete room {{ r.room_number }}?');">
+        <button class="btn small danger" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="muted">No rooms yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
