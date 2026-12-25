@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Available Rooms{% endblock %}
+{% block content %}
+<div class="head">
+  <h2>Available Rooms</h2>
+  <form method="GET" class="inline">
+    <select name="type" onchange="this.form.submit()">
+      <option value="">All types</option>
+      {% for t in types %}
+        <option value="{{ t.room_type }}" {{ 'selected' if selected == t.room_type }}>{{ t.room_type }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+{% if has_active %}
+  <div class="alert warning">You already have a Pending or Approved booking, so you cannot request another room.</div>
+{% endif %}
+<div class="card">
+<table>
+  <tr><th>Room</th><th>Type</th><th>Free beds</th><th>Monthly fare</th><th></th></tr>
+  {% for r in rooms %}
+  <tr>
+    <td>{{ r.room_number }}</td>
+    <td>{{ r.room_type }}</td>
+    <td>{{ r.capacity - r.occupied }} / {{ r.capacity }}</td>
+    <td>{{ '%.2f'|format(r.fare) }}</td>
+    <td>
+      <!-- Shakil-এর route, তাই url_for নয়, সাধারণ ঠিকানা -->
+      <form method="POST" action="/bookings/request/{{ r.id }}">
+        <button class="btn small" type="submit" {{ 'disabled' if has_active }}>Book</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">No free rooms right now.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
