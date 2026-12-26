@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ SITE_NAME }}</h1>
+  <p>Find a free bed, send a booking request, track your monthly payments and stay informed, all in one place for the students of {{ UNIVERSITY }}.</p>
+  <a class="btn" href="/login">Login</a>
+  <a class="btn outline" href="/register">Register as a student</a>
+</section>
+
+<div class="features">
+  <div class="card">
+    <h3>Find a room</h3>
+    <p>See which rooms have free beds and request a booking online.</p>
+  </div>
+  <div class="card">
+    <h3>Payments and dues</h3>
+    <p>Check your monthly fare, the amount paid and what is still due.</p>
+  </div>
+  <div class="card">
+    <h3>Complaints and notices</h3>
+    <p>Report a problem, follow its progress and read the latest hostel notices.</p>
+  </div>
+</div>
+{% endblock %}

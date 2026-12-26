@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Hostel Booking System{% endblock %}</title>
+  <title>{% block title %}Home{% endblock %} | {{ SITE_NAME }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <!-- উপরের menu: role অনুযায়ী আলাদা link দেখায় -->
   <nav class="navbar">
-    <a class="brand" href="/">Hostel Booking</a>
+    <a class="brand" href="/">{{ SITE_NAME }}</a>
     <div class="links">
       {% if session.get('user_id') %}
         <a href="/dashboard">Dashboard</a>
@@ -21,12 +21,14 @@
           <a href="/rooms/available">Available Rooms</a>
           <a href="/bookings/my">My Bookings</a>
           <a href="/payments/my">My Payments</a>
+          <a href="/profile">My Profile</a>
         {% endif %}
         <a href="/complaints">Complaints</a>
         <a href="/notices">Notices</a>
         <span class="user">{{ session['name'] }} ({{ session['role'] }})</span>
         <a href="/logout">Logout</a>
       {% else %}
+        <a href="/">Home</a>
         <a href="/login">Login</a>
         <a href="/register">Register</a>
       {% endif %}
@@ -43,5 +45,7 @@
 
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="footer">&copy; {{ SITE_NAME }}</footer>
 </body>
 </html>
