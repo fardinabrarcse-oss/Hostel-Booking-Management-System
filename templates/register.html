@@ -4,10 +4,24 @@
 <div class="card narrow">
   <h2>Student Registration</h2>
   <form method="POST">
+    <label>University</label>
+    <input type="text" value="{{ UNIVERSITY }}" readonly>   <!-- সবসময় Eastern University, বদলানো যাবে না -->
     <label>Full name</label>
-    <input type="text" name="name" required>
+    <input type="text" name="name" value="{{ request.form.get('name', '') }}" required>
+    <label>Student ID</label>
+    <input type="text" name="student_id_no" value="{{ request.form.get('student_id_no', '') }}" required>
+    <label>Department</label>
+    <input type="text" name="department" list="departments" value="{{ request.form.get('department', '') }}" required>
+    <datalist id="departments">
+      <option value="CSE">
+      <option value="EEE">
+      <option value="BBA">
+      <option value="Economics">
+      <option value="English">
+      <option value="Law">
+    </datalist>
     <label>Email</label>
-    <input type="email" name="email" required>
+    <input type="email" name="email" value="{{ request.form.get('email', '') }}" required>
     <label>Password (min 6 characters)</label>
     <input type="password" name="password" minlength="6" required>
     <button class="btn" type="submit">Register</button>
