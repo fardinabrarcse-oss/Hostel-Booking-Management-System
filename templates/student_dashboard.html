@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block title %}My Dashboard{% endblock %}
 {% block content %}
-<h2>Welcome, {{ session['name'] }}</h2>
+<div class="banner">
+  <h1>{{ SITE_NAME }}</h1>
+  <p>Welcome, {{ session['name'] }}</p>
+</div>
 <div class="grid">
   <div class="stat">
     <div class="num small">{% if my_room %}Room {{ my_room.room_number }}{% else %}Not assigned{% endif %}</div>
