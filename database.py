@@ -49,7 +49,9 @@ CREATE TABLE IF NOT EXISTS users (
     name     TEXT NOT NULL,
     email    TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,                -- hash করা password
-    role     TEXT NOT NULL DEFAULT 'student'   -- 'admin' বা 'student'
+    role     TEXT NOT NULL DEFAULT 'student',  -- 'admin' বা 'student'
+    student_id_no TEXT NOT NULL DEFAULT '',    -- বিশ্ববিদ্যালয়ের Student ID
+    department    TEXT NOT NULL DEFAULT ''     -- বিভাগ (যেমন CSE)
 );
 
 CREATE TABLE IF NOT EXISTS rooms (
@@ -114,12 +116,26 @@ SAMPLE_ROOMS = [
     ("203", "Single", 1, 6000),
 ]
 
+# পুরোনো hostel.db-তে যে column নেই, সেগুলো নিজে থেকে যোগ হবে (database মুছতে হবে না)
+NEW_USER_COLUMNS = {
+    "student_id_no": "TEXT NOT NULL DEFAULT ''",
+    "department": "TEXT NOT NULL DEFAULT ''",
+}
 
+
+def add_missing_columns(conn):
+    existing = {row["name"] for row in conn.execute("PRAGMA table_info(users)")}
+    for column, definition in NEW_USER_COLUMNS.items():
+        if column not in existing:
+            conn.execute("ALTER TABLE users ADD COLUMN " + column + " " + definition)
+    
 def init_db():
     """table বানায়; admin ও sample room না থাকলে যোগ করে।"""
     conn = get_db()
     try:
         conn.executescript(SCHEMA)
+                conn.executescript(SCHEMA)
+        add_missing_columns(conn)
 
         if conn.execute("SELECT COUNT(*) FROM users WHERE role='admin'").fetchone()[0] == 0:
             conn.execute(
