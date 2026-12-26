@@ -3,7 +3,7 @@ import sqlite3
 
 from flask import Blueprint, current_app, flash, redirect, render_template, session
 
-from auth import admin_required, student_required
+from auth import admin_required, student_required, profile_complete
 from database import execute_db, get_db, query_db
 
 bp = Blueprint("bookings", __name__)
@@ -15,7 +15,8 @@ bp = Blueprint("bookings", __name__)
 def admin_bookings():
     bookings = query_db(
         """
-        SELECT b.id, u.name AS student_name, r.room_number, r.room_type,
+       SELECT b.id, u.name AS student_name, u.student_id_no, u.department,
+               r.room_number, r.room_type,
                b.booking_date, b.status
         FROM bookings b
         JOIN users u ON u.id = b.user_id
@@ -181,6 +182,11 @@ def my_bookings():
 def request_booking(room_id):
     # শিক্ষার্থীর আইডি ফর্ম থেকে নেওয়া হয় না; লগইন সেশনের আইডিই ব্যবহার করা হয়।
     user_id = session["user_id"]
+
+    # booking-এর আগে student-এর Student ID ও department থাকতে হবে
+    if not profile_complete(user_id):
+        flash("Please complete your profile before booking a room.", "warning")
+        return redirect("/profile")
 
     room = query_db(
         "SELECT id, capacity, occupied FROM rooms WHERE id = ?",
