@@ -7,6 +7,10 @@ from flask import Flask, render_template, redirect, url_for, session
 from database import init_db, query_db
 import auth, rooms, bookings, payments, complaints, notices, dashboard
 
+# সাইটের নাম এক জায়গায় রাখা: বদলাতে হলে শুধু এখানে
+UNIVERSITY = "Eastern University"
+SITE_NAME = UNIVERSITY + " Hostel Booking Management"
+
 app = Flask(__name__)
 app.secret_key = "change-this-secret-key"   # session ঠিক রাখতে লাগে
 
@@ -17,12 +21,18 @@ for module in (auth, rooms, bookings, payments, complaints, notices, dashboard):
 init_db()   # table, admin account ও sample room তৈরি (না থাকলে)
 
 
+@app.context_processor
+def inject_site_names():
+    """UNIVERSITY ও SITE_NAME সব HTML পেজে ব্যবহার করা যাবে ({{ SITE_NAME }})।"""
+    return {"UNIVERSITY": UNIVERSITY, "SITE_NAME": SITE_NAME}
+
+
 @app.route("/")
 def home():
-    # login না থাকলে login পেজে পাঠাও
+    # login না থাকলে Home page (স্বাগতম পেজ)
     if "user_id" not in session:
-        return redirect(url_for("auth.login"))
-    # dashboard পেজ তৈরি হয়ে গেলে (Afroza-র কাজ) সেখানে পাঠাবে
+        return render_template("home.html")
+    # dashboard পেজ তৈরি হয়ে গেলে সেখানে পাঠাবে
     if "dashboard.index" in app.view_functions:
         return redirect(url_for("dashboard.index"))
     # এখনো dashboard নেই, তাই সাময়িক welcome পেজ
