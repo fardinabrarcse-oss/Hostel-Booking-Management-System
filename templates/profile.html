@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>My Profile</h2>
+  <form method="POST">
+    <label>University</label>
+    <input type="text" value="{{ UNIVERSITY }}" readonly>
+    <label>Name</label>
+    <input type="text" value="{{ user.name }}" readonly>
+    <label>Email</label>
+    <input type="text" value="{{ user.email }}" readonly>
+    <label>Student ID</label>
+    <input type="text" name="student_id_no" value="{{ request.form.get('student_id_no', user.student_id_no) }}" required>
+    <label>Department</label>
+    <input type="text" name="department" list="departments" value="{{ request.form.get('department', user.department) }}" required>
+    <datalist id="departments">
+      <option value="CSE">
+      <option value="EEE">
+      <option value="BBA">
+      <option value="Economics">
+      <option value="English">
+      <option value="Law">
+    </datalist>
+    <button class="btn" type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}
