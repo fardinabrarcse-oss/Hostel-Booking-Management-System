@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid">
+  {% for label, value in stats.items() %}
+    <div class="stat">
+      <div class="num">{% if 'payment' in label|lower %}{{ '%.2f'|format(value) }}{% else %}{{ value }}{% endif %}</div>
+      <div class="label">{{ label }}</div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Latest notices</h3>
+  {% for n in notices %}
+    <p><strong>{{ n.title }}</strong> <span class="muted">({{ n.posted_date }})</span><br>{{ n.content }}</p>
+  {% else %}
+    <p class="muted">No notices yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
