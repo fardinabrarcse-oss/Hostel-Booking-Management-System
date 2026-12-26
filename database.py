@@ -134,7 +134,7 @@ def init_db():
     conn = get_db()
     try:
         conn.executescript(SCHEMA)
-                conn.executescript(SCHEMA)
+                
         add_missing_columns(conn)
 
         if conn.execute("SELECT COUNT(*) FROM users WHERE role='admin'").fetchone()[0] == 0:
